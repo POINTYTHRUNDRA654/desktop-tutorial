@@ -1,5 +1,29 @@
 # MOSSY.SPACE Changelog
 
+## [6.0.16] — 2026-12-04
+
+### Added
+- **Brain B 1.2.12: 44 new checked answers**, listed below.
+- Brain B guidance on painting wind on a tree whose trunk and fungus head are separate meshes.
+- Brain B guidance on checking head-first forward plant collapses, rebound, and harvest-pocket occlusion in Blender.
+- Brain B guidance on checking vine-tip attachment nodes and inherited scales in a flat Fallout 4 animation NIF.
+- Brain B guidance on stationary Fallout 4 turret behavior and verifying HKX round trips.
+- Brain B guidance on verifying a grounded plant death pose and separate harvest controls in Blender.
+- Brain B guidance on checking Fallout 4 plant contact against a skinned, game-scale human reference.
+- Brain B guidance on measuring first-person camera clearance, lip contact and crown-leaf penetration in Blender.
+- Brain B guidance on checking plant animation arcs with Blender bone-tail motion paths and rendered contact sheets.
+- Brain B guidance on measuring planted creature skin and root-tip travel and checking jaw closure at HitFrame.
+- Brain B guidance on checking a solo Fallout 4 creature IDLE and sampling a scripted contact timeline from the skinned Blender mesh.
+- Brain B guidance on pairing Fallout 4 lead and victim HKXs and checking creature reach in Blender.
+- Brain B guidance on matching Fallout 4 creature HKX transition poses and verifying exported clip endpoints.
+- Brain B guidance on preserving exact subframe HKX annotations during Fallout 4 creature animation export.
+- Brain B guidance on direct Fallout 4 HKX round-trips in Blender and using clay renders and measured UVReady rebakes for low-poly detail, plus a tread-height check for reduced stair meshes and guidance for repairing rock-shell cuts and painting alpha gaps on fused leaf blades.
+- Brain B guidance on checking roughness-derived gloss padding in Fallout 4 DDS mipmaps.
+- Brain B guidance on comparing interior gaps in reduced organic meshes and building and verifying an open hollow mushroom cap within a triangle budget.
+- Brain B guidance on baking a native 8K Cycles atlas in padded tiles when a single bake runs out of memory.
+### Changed
+- **Bundled Blender add-on is 5.6.0.** Rigid Sway (vanilla Idle loop) with Keep still; Build Game-Ready Hero organic / Keep openings; wind for trees whose trunk and head are separate meshes; a mesh with painted wind and Tree_Anim gets its own _Wind.bgsm (fixes half-missing leaf cards); BSX flags from file contents; _Wind.bgsm copies keep every setting; quote marks in texture paths; collision body index with older PyNifly.
+
 ## [6.0.15] — 2026-11-26
 
 ### Added

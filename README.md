@@ -1,6 +1,6 @@
 # Mossy - The Fallout 4 Modding Assistant
 
-**Mossy v6.0.15** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
+**Mossy v6.0.16** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
 
 ## Support the Developer
 
@@ -19,7 +19,11 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 ## 🚀 Onboarding & Installer Notes
 
-**New in v6.0.15 (Latest):**
+**New in v6.0.16 (Latest):**
+- ✅ **Brain B 1.2.12** - 44 new checked answers: animating plants and creatures in Blender for Fallout 4 (HKX round trips, HitFrame timing, transition poses, paired kill-move reach, camera clearance, contact with a human body, death and harvest poses), stationary turret actors, objects that hurt you when you touch them, collision layer numbers, wind for trees whose trunk and head are separate meshes, when not to use rigid sway, dead trees in clusters, bark tiling, pink textures from quote marks, neon glow maps, Papyrus F4SE/DLC imports, ESL and standalone plugins
+- ✅ **Bundled Blender add-on 5.6.0** - Rigid Sway with Keep still, Build Game-Ready Hero organic, wind for split trunk/head trees, half-leaf-card fix, BSX flags from file contents, wind material copies keep every setting
+
+**From v6.0.15:**
 - ✅ **Brain B 1.2.11** - 12 new checked answers: grass models that crash the game near a region, collision that sits in the wrong place, dark texture bakes in Blender, merging meshes into one texture, which UV unwrap tool to use, texture paths in NIF vs BGSM, NIF UV direction and tangents, single-triangle grass cards, Build Game-Ready, AI Image Studio and Hunyuan3D Image to Mesh
 - ✅ **Bundled Blender add-on 5.5.6** - Hunyuan3D Image to Mesh finishes with a texture and uses your spare graphics card, MeshLab simplifier for LODs, re-export keeps shader animations
 
@@ -136,7 +140,7 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 **Packaging:**
 - Windows installer is generated via NSIS (`npm run package:win`)
-- Version is auto-set from `package.json` (currently 6.0.15)
+- Version is auto-set from `package.json` (currently 6.0.16)
 - See **[PACKAGING_GUIDE.md](PACKAGING_GUIDE.md)** for complete packaging instructions
 
 **Onboarding:**
@@ -615,7 +619,7 @@ npm run build        # Build all
 npm run package:win  # Windows installer
 ```
 
-Installer output goes to `release/` (for example: `Mossy Setup 6.0.15.exe`).
+Installer output goes to `release/` (for example: `Mossy Setup 6.0.16.exe`).
 
 ---
 
