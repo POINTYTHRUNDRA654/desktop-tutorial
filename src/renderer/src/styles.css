@@ -1699,3 +1699,13 @@ body.pip-boy-mode .max-w-6xl > div > * {
   overflow-y: auto;
   min-height: 0;
 }
+
+/* Case 2026-12-12 (Billy): the Settings Hub step list is a stack of collapsible cards, not a fill-the-screen
+   panel. The rule above gave every card flex:1 + min-height:0, so closed cards got empty space and an opened
+   card (Step 5 Brain B) was squeezed to two lines with its own tiny scrollbar. Cards keep their natural height;
+   the page itself scrolls. Other platforms keep the rule above unchanged. */
+body.pip-boy-mode .max-w-6xl > div[data-settings-sections] > * {
+  flex: 0 0 auto;
+  overflow-y: visible;
+  min-height: auto;
+}

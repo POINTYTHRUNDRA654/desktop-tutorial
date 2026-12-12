@@ -598,7 +598,7 @@ const SettingsHub: React.FC = () => {
           </ol>
         </div>
 
-        <div className="flex flex-col gap-4" style={{ flexShrink: 0 }}>
+        <div className="flex flex-col gap-4" data-settings-sections="1" style={{ flexShrink: 0 }}>
           {sections.map((section) => {
             const isExpanded = expandedSection === section.id;
             const Icon = section.icon;
