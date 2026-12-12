@@ -175,6 +175,9 @@ def main():
         metas = []
         for r in batch:
             meta = {k: v for k, v in r.items() if k not in ("id", "content", "tags")}
+            # Added 2026-12-07: ChromaDB rejects an EMPTY list as a metadata value (18 entries have
+            # mossy_source_files: []). Drop only those keys; every other value is passed on unchanged.
+            meta = {k: v for k, v in meta.items() if not (isinstance(v, list) and not v)}
             tags = r.get("tags", [])
             meta["tags"] = ",".join(tags) if isinstance(tags, list) else (tags or "")
             metas.append(meta)

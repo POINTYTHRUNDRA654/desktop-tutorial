@@ -1,6 +1,6 @@
 # Mossy - The Fallout 4 Modding Assistant
 
-**Mossy v6.0.16** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
+**Mossy v6.0.17** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
 
 ## Support the Developer
 
@@ -19,7 +19,11 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 ## 🚀 Onboarding & Installer Notes
 
-**New in v6.0.16 (Latest):**
+**New in v6.0.17 (Latest):**
+- ✅ **Brain B 1.2.13** - 40 new checked answers: fitting custom creatures to the stock feral ghoul and FEV hound rigs (jaw, eye and cap/stalk weights, adjustable proportions), the mirrored and stacked feral ghoul limb UVs, fixing shattered Meshy UVs on a rigged creature, recovering Meshy detail after decimation, full-strength projected normal bakes, moving all four plant maps onto new UVs, doubled DDS suffixes, the DDS formats vanilla textures use (BC5 normal and specular), judging normal strength in game, Creation Kit model-load and preview crashes, plants that vanish after a Blender export, pink textures from a greyscale-palette flag, legendary feral ghoul templates, light-plugin form IDs from xEdit scripts, exterior spawns next to a cell overhaul
+- ✅ **Bundled Blender add-on 5.6.1** - one collision hull per loose piece, stalk + leaf plant collision with open leaf ends, 'My models are built in metres' keeps big models at their real size, empty switch nodes removed on export (Creation Kit crashed on them), split collision keeps its Havok material
+
+**From v6.0.16:**
 - ✅ **Brain B 1.2.12** - 44 new checked answers: animating plants and creatures in Blender for Fallout 4 (HKX round trips, HitFrame timing, transition poses, paired kill-move reach, camera clearance, contact with a human body, death and harvest poses), stationary turret actors, objects that hurt you when you touch them, collision layer numbers, wind for trees whose trunk and head are separate meshes, when not to use rigid sway, dead trees in clusters, bark tiling, pink textures from quote marks, neon glow maps, Papyrus F4SE/DLC imports, ESL and standalone plugins
 - ✅ **Bundled Blender add-on 5.6.0** - Rigid Sway with Keep still, Build Game-Ready Hero organic, wind for split trunk/head trees, half-leaf-card fix, BSX flags from file contents, wind material copies keep every setting
 
@@ -140,7 +144,7 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 **Packaging:**
 - Windows installer is generated via NSIS (`npm run package:win`)
-- Version is auto-set from `package.json` (currently 6.0.16)
+- Version is auto-set from `package.json` (currently 6.0.17)
 - See **[PACKAGING_GUIDE.md](PACKAGING_GUIDE.md)** for complete packaging instructions
 
 **Onboarding:**
@@ -619,7 +623,7 @@ npm run build        # Build all
 npm run package:win  # Windows installer
 ```
 
-Installer output goes to `release/` (for example: `Mossy Setup 6.0.16.exe`).
+Installer output goes to `release/` (for example: `Mossy Setup 6.0.17.exe`).
 
 ---
 

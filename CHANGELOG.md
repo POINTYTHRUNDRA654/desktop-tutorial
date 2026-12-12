@@ -1,5 +1,41 @@
 # MOSSY.SPACE Changelog
 
+## [6.0.17] — 2026-12-11
+
+### Added
+- **Brain B 1.2.13: 40 new checked answers**, listed below.
+- Brain B guidance on measuring local triangle compression and area loss in posed Fallout 4 creatures.
+- Brain B guidance on comparing Fallout 4 plant NIF root flags, shader flags and vertex wind after a Blender export.
+- Brain B guidance on comparing UV drift and tangent handedness after reducing an embedded Fallout 4 tree.
+- Brain B guidance on fixing doubled DDS suffixes in Fallout 4 NIF texture sets and BGSMs.
+- Brain B guidance on transferring all four Fallout 4 plant maps onto replacement UVs with tangent-space normal conversion.
+- Brain B guidance on localized texture and glow retouches using existing Fallout 4 plant UVs.
+- Brain B guidance on isolating Creation Kit static NIF preview crashes with a vanilla control in Model Data.
+- Brain B guidance on verifying scoped Fallout 4 interior imports, reciprocal elevator links and installed dependencies.
+- Brain B guidance on transferring GLB vertex color and detail normals to existing Fallout 4 wall UVs.
+- Brain B guidance on using ground decal maps on solid wall prefabs without changing their UV layout.
+- Brain B guidance on fitting a custom creature to the stock feral ghoul rig and verifying its jaw and eye weights.
+- Brain B guidance on recovering Meshy surface detail after decimation and adding a custom feral ghoul alongside existing actors.
+- Brain B guidance on adding exterior encounter spawns alongside a cell overhaul.
+- Brain B guidance on diagnosing a model-load crash with conflicting NIF and BGSM cubemap settings.
+- Brain B guidance on merging an actor and its skin and placements into an existing light Fallout 4 plugin.
+- Brain B guidance on adjustable proportions with a stock skeleton and on correcting mushroom cap and stalk weights.
+- Brain B guidance on validating a normal projection against actual loop triangles on a mixed-face UV atlas.
+- Brain B guidance on making custom feral ghoul skins legendary only where the matching vanilla ghoul is (measured in Fallout4.esm).
+- Brain B guidance on writing references into a light (ESL) plugin from an xEdit script.
+- Brain B guidance on using a projected high-to-low normal bake at full strength.
+- Brain B guidance on why Blender's Fill Holes fills every UV seam on a NIF-imported mesh.
+- Brain B guidance on the mirrored, stacked arm and leg UVs of the stock feral ghoul body.
+- Brain B guidance on fixing a shattered Meshy UV layout on an already rigged creature.
+- Brain B guidance on the DDS formats Fallout 4's own textures use (BC5 normal and specular).
+- Brain B guidance on judging normal map strength in game rather than in a Blender render.
+
+### Changed
+- **Bundled Blender add-on is 5.6.1.** One collision hull per loose piece (no invisible wall between separate pieces); stalk + leaf-blade plants get hulls on the stalk and blade roots only; new setting 'My models are built in metres' keeps models 20 m and larger at their real size; export removes empty switch nodes (Creation Kit crashed loading a plant that had one); one-hull-per-piece collision keeps the collision's Havok material instead of Plastic.
+
+### Fixed
+- Brain B knowledge build no longer stops on entries whose source-file list is empty (ChromaDB rejects empty list metadata).
+
 ## [6.0.16] — 2026-12-04
 
 ### Added
@@ -21,7 +57,8 @@
 - Brain B guidance on checking roughness-derived gloss padding in Fallout 4 DDS mipmaps.
 - Brain B guidance on comparing interior gaps in reduced organic meshes and building and verifying an open hollow mushroom cap within a triangle budget.
 - Brain B guidance on baking a native 8K Cycles atlas in padded tiles when a single bake runs out of memory.
-### Changed
+
+### Changed
 - **Bundled Blender add-on is 5.6.0.** Rigid Sway (vanilla Idle loop) with Keep still; Build Game-Ready Hero organic / Keep openings; wind for trees whose trunk and head are separate meshes; a mesh with painted wind and Tree_Anim gets its own _Wind.bgsm (fixes half-missing leaf cards); BSX flags from file contents; _Wind.bgsm copies keep every setting; quote marks in texture paths; collision body index with older PyNifly.
 
 ## [6.0.15] — 2026-11-26
