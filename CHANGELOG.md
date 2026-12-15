@@ -1,5 +1,16 @@
 # MOSSY.SPACE Changelog
 
+## [6.0.18] — 2026-12-15
+
+### Added
+
+- Bundled Blender add-on 5.7.0: sidebar in working order (11 numbered stages, compact view, merged same-job buttons, nothing removed), guided tutorial, Inspect Mesh, wind and collision chosen from the mesh type, gentler wind on solid 3D plants (0.08, tested in game), Large Mushroom collision type, single-plant LODs stay 3D, Rigid Sway on the selected mesh, install buttons in the AI panels, UModel found on any drive.
+- Brain B 1.2.14 (7 verified entries): consolidated Fallout 4 Blender asset sources, export and collision modes, game mesh presets and procedural skeletons; keeping textures fitted during repeated decimation and resetting the saved source; inspecting plant geometry and choosing wind (solid 3D plants 0.08); the 5.7 numbered sidebar, tutorial and case report; Collision Auto and the Large Mushroom type.
+
+### Fixed
+
+- Local builds (build-nvidia.ps1) now fetch the latest Blender add-on before packaging; they had kept shipping add-on 5.1.0.
+
 ## [6.0.17] — 2026-12-11
 
 ### Added

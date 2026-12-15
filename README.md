@@ -1,6 +1,6 @@
 # Mossy - The Fallout 4 Modding Assistant
 
-**Mossy v6.0.17** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
+**Mossy v6.0.18** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
 
 ## Support the Developer
 
@@ -19,7 +19,11 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 ## 🚀 Onboarding & Installer Notes
 
-**New in v6.0.17 (Latest):**
+**New in v6.0.18 (Latest):**
+- ✅ **Bundled Blender add-on 5.7.0** - sidebar in working order (11 numbered stages, compact view, one button per job, nothing removed), new guided tutorial, Inspect Mesh tells solid 3D plants, bodies with leaf cards and card-only meshes apart, wind and collision chosen from it, gentler wind on solid 3D plants (0.08, tested in game), Large Mushroom collision type, single-plant LODs stay 3D, Rigid Sway on the selected mesh, Keep Texture decimate, install buttons in the AI panels, UModel found on any drive, 21 silent Blender 4/5 skips and several crashes fixed
+- ✅ **Brain B 1.2.14** - 7 new checked answers on add-on 5.7.0: where the numbered stages and tutorial are, inspecting a plant before wind (solid 3D plants 0.08), Collision Auto and Large Mushroom, finding the merged export, collision, asset and skeleton buttons, keeping textures fitted when decimating again and again
+
+**From v6.0.17:**
 - ✅ **Brain B 1.2.13** - 40 new checked answers: fitting custom creatures to the stock feral ghoul and FEV hound rigs (jaw, eye and cap/stalk weights, adjustable proportions), the mirrored and stacked feral ghoul limb UVs, fixing shattered Meshy UVs on a rigged creature, recovering Meshy detail after decimation, full-strength projected normal bakes, moving all four plant maps onto new UVs, doubled DDS suffixes, the DDS formats vanilla textures use (BC5 normal and specular), judging normal strength in game, Creation Kit model-load and preview crashes, plants that vanish after a Blender export, pink textures from a greyscale-palette flag, legendary feral ghoul templates, light-plugin form IDs from xEdit scripts, exterior spawns next to a cell overhaul
 - ✅ **Bundled Blender add-on 5.6.1** - one collision hull per loose piece, stalk + leaf plant collision with open leaf ends, 'My models are built in metres' keeps big models at their real size, empty switch nodes removed on export (Creation Kit crashed on them), split collision keeps its Havok material
 
@@ -144,7 +148,7 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 **Packaging:**
 - Windows installer is generated via NSIS (`npm run package:win`)
-- Version is auto-set from `package.json` (currently 6.0.17)
+- Version is auto-set from `package.json` (currently 6.0.18)
 - See **[PACKAGING_GUIDE.md](PACKAGING_GUIDE.md)** for complete packaging instructions
 
 **Onboarding:**
@@ -623,7 +627,7 @@ npm run build        # Build all
 npm run package:win  # Windows installer
 ```
 
-Installer output goes to `release/` (for example: `Mossy Setup 6.0.17.exe`).
+Installer output goes to `release/` (for example: `Mossy Setup 6.0.18.exe`).
 
 ---
 
