@@ -1,6 +1,6 @@
 # Mossy - The Fallout 4 Modding Assistant
 
-**Mossy v6.0.18** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
+**Mossy v6.0.19** - A production-ready Electron desktop application for Fallout 4 modding with AI assistance, real-time analysis, direct-write scripting, and professional asset optimization.
 
 ## Support the Developer
 
@@ -19,7 +19,10 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 ## 🚀 Onboarding & Installer Notes
 
-**New in v6.0.18 (Latest):**
+**New in v6.0.19 (Latest):**
+- ✅ **Brain B updates install reliably** - the in-app Brain B update could stop with 'EPERM, Permission denied' after a good download, because it deleted the old Brain B files while Windows still held them. It now waits for Brain B to close, retries while Windows lets go, and starts Brain B again afterwards, also when an update fails
+
+**From v6.0.18:**
 - ✅ **Bundled Blender add-on 5.7.0** - sidebar in working order (11 numbered stages, compact view, one button per job, nothing removed), new guided tutorial, Inspect Mesh tells solid 3D plants, bodies with leaf cards and card-only meshes apart, wind and collision chosen from it, gentler wind on solid 3D plants (0.08, tested in game), Large Mushroom collision type, single-plant LODs stay 3D, Rigid Sway on the selected mesh, Keep Texture decimate, install buttons in the AI panels, UModel found on any drive, 21 silent Blender 4/5 skips and several crashes fixed
 - ✅ **Brain B 1.2.14** - 7 new checked answers on add-on 5.7.0: where the numbered stages and tutorial are, inspecting a plant before wind (solid 3D plants 0.08), Collision Auto and Large Mushroom, finding the merged export, collision, asset and skeleton buttons, keeping textures fitted when decimating again and again
 
@@ -148,7 +151,7 @@ If Mossy.Space has helped your modding workflow, consider supporting continued d
 
 **Packaging:**
 - Windows installer is generated via NSIS (`npm run package:win`)
-- Version is auto-set from `package.json` (currently 6.0.18)
+- Version is auto-set from `package.json` (currently 6.0.19)
 - See **[PACKAGING_GUIDE.md](PACKAGING_GUIDE.md)** for complete packaging instructions
 
 **Onboarding:**
@@ -627,7 +630,7 @@ npm run build        # Build all
 npm run package:win  # Windows installer
 ```
 
-Installer output goes to `release/` (for example: `Mossy Setup 6.0.18.exe`).
+Installer output goes to `release/` (for example: `Mossy Setup 6.0.19.exe`).
 
 ---
 

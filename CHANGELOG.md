@@ -1,5 +1,11 @@
 # MOSSY.SPACE Changelog
 
+## [6.0.19] — 2026-12-15
+
+### Fixed
+
+- Brain B updates no longer stop with "EPERM, Permission denied" after the download. The updater deleted the old Brain B folder the moment it asked Brain B to close, while Windows still held its files. It now waits for Brain B to exit (and also stops a Brain B left running from the install folder), retries the delete while Windows releases the files, and starts Brain B again afterwards, whether the update worked or not. A failed update had left Brain B stopped until Mossy was restarted.
+
 ## [6.0.18] — 2026-12-15
 
 ### Added

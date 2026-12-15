@@ -35454,6 +35454,41 @@ const BRAINB_DIR = () => path.join(app.getPath('userData'), 'brain-b');
 const BRAINB_INSTALL_RECORD = () => path.join(BRAINB_DIR(), 'brainb-installed.json');
 
 /**
+ * Stops Brain B and waits until Windows has really released its files
+ * (added 2026-12-15 for the updater's EPERM; see brainb:install). Stops our
+ * own child process and any brain_b_slim.exe running from `destDir` (e.g. one
+ * left over from an earlier session). Returns true if anything was running.
+ */
+async function _brainBStopAndWait(destDir: string): Promise<boolean> {
+  let wasRunning = false;
+  const child = _brainBProcess;
+  _brainBProcess = null;
+  if (child && child.exitCode === null && !child.killed) {
+    wasRunning = true;
+    await new Promise<void>((resolve) => {
+      const t = setTimeout(resolve, 10_000);
+      child.once('exit', () => { clearTimeout(t); resolve(); });
+      try { child.kill(); } catch { clearTimeout(t); resolve(); }
+    });
+  }
+  if (process.platform === 'win32') {
+    const exeDir = path.join(destDir, 'brain_b_slim').replace(/'/g, "''");
+    const out = await new Promise<string>((resolve) => {
+      const ps = spawn('powershell', ['-NoProfile', '-Command',
+        `$p = Get-Process brain_b_slim -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith('${exeDir}', [StringComparison]::OrdinalIgnoreCase) }; ` +
+        `if ($p) { $p | Stop-Process -Force; $p | Wait-Process -Timeout 10 -ErrorAction SilentlyContinue; 'stopped' }`],
+        { windowsHide: true, timeout: 30_000 });
+      let s = '';
+      ps.stdout?.on('data', (c: Buffer) => { s += c.toString(); });
+      ps.on('error', () => resolve(''));
+      ps.on('close', () => resolve(s));
+    });
+    if (out.includes('stopped')) wasRunning = true;
+  }
+  return wasRunning;
+}
+
+/**
  * Spawns Brain B if installed and not already running, polling /health up to
  * 60s (mostly ChromaDB/fastembed cold start). Shared by the manual
  * 'brainb:start' IPC handler AND the fire-and-forget auto-start call in
@@ -37085,6 +37120,7 @@ app.whenReady().then(() => {
     const partPath = path.join(destDir, 'brain-b-nexus.zip.part');
     const zipPath = path.join(destDir, 'brain-b-nexus.zip');
     const stagingDir = path.join(destDir, `.staging-${Date.now()}`);
+    let brainBWasRunning = false;
 
     try {
       if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
@@ -37205,10 +37241,19 @@ app.whenReady().then(() => {
       // handle on the exe on Windows, which would block replacing it), then
       // replace each top-level folder only now that a verified-complete
       // extraction is in hand.
-      if (_brainBProcess) { try { _brainBProcess.kill(); } catch { /* ignore */ } _brainBProcess = null; }
+      //
+      // 2026-12-15: kill() only *asks* Windows to end the process; the exe and
+      // its _internal DLLs stay locked for a moment after. Deleting straight
+      // away failed with "EPERM, Permission denied" on brain_b_slim (reproduced
+      // on a test copy: locked at once, released within 3 s), so the update
+      // stopped after a good download and left Brain B stopped. Now: wait for
+      // the real exit, also stop a Brain B started from this folder outside
+      // this handle (earlier session / manual start), and let rmSync retry.
+      event.sender.send('brainb-install-progress', { phase: 'extracting', percent: 90, message: 'Stopping Brain B…' });
+      brainBWasRunning = await _brainBStopAndWait(destDir);
       for (const name of ['brain_b_slim', 'knowledge', 'embed-model']) {
         const live = path.join(destDir, name);
-        if (fs.existsSync(live)) fs.rmSync(live, { recursive: true, force: true });
+        if (fs.existsSync(live)) fs.rmSync(live, { recursive: true, force: true, maxRetries: 20, retryDelay: 500 });
         const staged = path.join(stagingDir, name);
         if (fs.existsSync(staged)) fs.renameSync(staged, live);
       }
@@ -37222,12 +37267,16 @@ app.whenReady().then(() => {
       }, null, 2), 'utf-8');
 
       event.sender.send('brainb-install-progress', { phase: 'done', percent: 100, message: 'Brain B installed.' });
+      // Bring it back up if the update had to stop it (new version now).
+      if (brainBWasRunning) startBrainBProcess().catch(() => { /* status panel reports it */ });
       return { success: true };
     } catch (error: any) {
       // Leave any PREVIOUS install untouched on failure — only the new
       // download/staging artifacts are cleaned up. A failed update must not
       // regress a user from "working" to "not installed."
       try { if (fs.existsSync(stagingDir)) fs.rmSync(stagingDir, { recursive: true, force: true }); } catch { /* ignore */ }
+      // ...nor from "running" to "stopped": restart the old one if we stopped it.
+      if (brainBWasRunning) startBrainBProcess().catch(() => { /* status panel reports it */ });
       const msg = error?.message || String(error);
       event.sender.send('brainb-install-progress', { phase: 'error', percent: 0, message: msg });
       return { success: false, error: msg };
