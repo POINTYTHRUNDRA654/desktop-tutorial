@@ -33,6 +33,16 @@ try {
         Remove-Item -Recurse -Force "release\win-unpacked"
     }
 
+    # The bundled Blender add-on (public\mossy-blender-addons.zip) is fetched from the latest
+    # Blender-add-on GitHub release by scripts\package-blender-addons.mjs. npm only runs that as
+    # "prepackage" (the CI release build), never for build:win:nvidia, so local builds shipped the
+    # August add-on 5.1.0 until 2026-12-15. Fetch it here; if it fails, say so and keep the old zip.
+    Write-Host "==> Fetching the latest Blender add-on release for the bundled zip..." -ForegroundColor Cyan
+    node scripts/package-blender-addons.mjs
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "==> Could not fetch the Blender add-on (is gh signed in?). The build keeps the add-on zip it already has, which may be OLD." -ForegroundColor Yellow
+    }
+
     Write-Host "==> Running build (npm run build:win:nvidia)..." -ForegroundColor Cyan
     npm run build:win:nvidia
     $buildExitCode = $LASTEXITCODE
